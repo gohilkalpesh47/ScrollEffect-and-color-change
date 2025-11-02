@@ -1,0 +1,68 @@
+
+<!-- ******************************COLOR CHANGE OPTION*********************** -->
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    .box {
+        width: 50px;
+        height: 25px;
+        border: 2px solid black;
+        margin: 10px;
+        background-color: green;
+        cursor: pointer;
+    }
+</style>
+
+<body>
+
+     <label for="fruits">Choose a fruit:</label>
+        <select id="color" name="bg_color">
+            <option class="box white" class="" style="background-color: white;">white</option>
+            <option class="box green" class="" style="background-color: green;">green</option>
+            <option class="box yellow" style="background-color:yellow;">yellow</option>
+            <option class="box pink" style="background-color:pink;">pink</option>
+            <option class="box blue" style="background-color:blue;">blue</option>
+            <option class="box grey" style="background-color:grey;">grey</option>
+        </select>
+
+<script>
+    const select = document.getElementById("color")
+    const body = document.querySelector("body")
+
+    select.addEventListener("change", function(){
+        if(select.value ==="white"){
+            body.style.backgroundColor="white"
+        }
+        else if(select.value ==="green"){
+            body.style.backgroundColor="green"
+        }
+        else if(select.value ==="yellow"){
+            body.style.backgroundColor="yellow"
+        }
+        else if(select.value ==="pink"){
+            body.style.backgroundColor="pink"
+        }
+        else if(select.value ==="blue"){
+            body.style.backgroundColor="blue"
+        }
+        else if(select.value ==="grey"){
+            body.style.backgroundColor="grey"
+        }
+    
+    
+    })
+    
+        
+  
+</script>
+
+</html>

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dot Animation</title>
+  <style>
+    body {
+      display: flex;
+      justify-content: center;
+      flex-direction: column;
+      height: 100vh;
+      font-family: sans-serif;
+      background-color: #fff;
+      color: #000;
+    }
+
+    .item {
+      margin-bottom: 10px;
+    }
+
+    .p {
+      display: inline-block;
+      font-size: 20px;
+    }
+
+    .f, .s, .t {
+      opacity: 0;               
+      transition: opacity 0.3s;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="item">
+    <p class="p"></p><span class="f">.</span><span class="s">.</span><span class="t">.</span>
+  </div>
+  <div class="item">
+    <p class="p"></p><span class="f">.</span><span class="s">.</span><span class="t">.</span>
+  </div>
+
+  <script>
+    const items = document.querySelectorAll(".item");
+    console.log(document.querySelectorAll(".item"));
+    
+
+    // Promise-based delay
+    function wait(ms) {
+      return new Promise(resolve => setTimeout(resolve, ms));
+    }
+
+    async function animateItem(p, f, s, t) {
+      await wait(1000);
+      p.textContent = "my name is kalpesh";
+
+      while (true) {
+        f.style.opacity = 1;
+        s.style.opacity = 0;
+        t.style.opacity = 0;
+        await wait(400);
+
+        s.style.opacity = 1;
+        await wait(400);
+
+        t.style.opacity = 1;
+        await wait(400);
+
+        f.style.opacity = 0;
+        s.style.opacity = 0;
+        t.style.opacity = 0;
+        await wait(400);
+      }
+    }
+
+    // Start animation for each item
+    items.forEach(i => {
+      const p = i.querySelector(".p");
+      const f = i.querySelector(".f");
+      const s = i.querySelector(".s");
+      const t = i.querySelector(".t");
+      animateItem(p, f, s, t);
+    });
+  </script>
+</body>
+</html>

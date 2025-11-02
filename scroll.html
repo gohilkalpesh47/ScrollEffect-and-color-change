@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+</head>
+<style>
+    body {
+        width: 100vw;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+
+    }
+
+    .container {
+        width: 800px;
+        height: 200px;
+        /* border: 2px solid black; */
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        overflow: hidden;
+        /* flex-wrap: wrap; */
+    }
+    .cont{
+        width: auto;
+        height: auto;
+        /* border: 2px solid red; */
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        overflow: hidden;
+         transition: transform 0.4s ease;
+        /* flex-wrap: wrap; */
+        /* transform: translateX(-50px); */
+    }
+    
+
+    .box {
+        flex: none;
+        width: 100px;
+        height: 150px;
+        border: 2px solid black;
+         background-color: lightgreen;
+        /* flex-grow: 1; */
+        flex-basis: 150px;
+        /* transform: translateX(-100px); */
+
+    }
+    #right, #left {
+        border-radius: 100%;
+        height: 30px;
+        width: 30px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+</style>
+
+<body>
+    <div class="container">
+        <button id="left"><i class="fa fa-chevron-circle-left" style="font-size:34px"></i></button>
+        <div class="cont">
+            <div class="box box1">1</div>
+            <div class="box box2">2</div>
+            <div class="box box3">3</div>
+            <div class="box box4">4</div>
+            <div class="box box5">5</div>
+            <div class="box box6">6</div>
+            <div class="box box7">7</div>
+            <div class="box box8">8</div>
+            <div class="box box9">9</div>
+            <div class="box box10">10</div>
+        </div>
+        <button id="right"><i class="fa fa-chevron-circle-right" style="font-size:34px"></i></button>
+    </div>
+</body>
+<script>
+    const box=document.querySelectorAll(".box")
+    const left=document.getElementById("left")
+    const right =document.getElementById("right")
+    let currentPosition=0;
+    
+
+    box.forEach(scroll => {
+
+        right.addEventListener("click", function(){
+
+            if(currentPosition!= -1100){
+            currentPosition = currentPosition- 10
+            console.log(currentPosition)
+            scroll.style.transform=`translateX(${currentPosition}px)`
+            scroll.style.margin="5px"}
+            
+        })
+        left.addEventListener("click", function(){
+            if(currentPosition!= 100){
+            currentPosition += 10
+            console.log(currentPosition)
+            scroll.style.transform=`translateX(${currentPosition}px)`
+            scroll.style.margin="0px -5px 0px -5px"}
+        })
+    });
+</script>
+</html>
